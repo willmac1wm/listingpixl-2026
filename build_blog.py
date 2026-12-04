@@ -56,6 +56,25 @@ IG = "https://www.instagram.com/listing_pixl/"
 # (door number "101" visible; Street View confirms 301 E Pacific is a
 # different white cottage). That post was removed; its photos live here.
 SHOOTS = [
+    dict(slug='4000-pacific-ave-wildwood-nj',
+         address='4000 Pacific Ave, Unit 200',
+         town='Wildwood',
+         zip='08260',
+         agent='Jacqueline McDevitt',
+         brokerage='Compass',
+         date='November 2026',
+         photos=[('4000-pacific-ave-wildwood-nj-drone-aerial.jpg', 'Drone aerial over Pacific Ave in Wildwood NJ looking toward the beach and boardwalk'),
+('4000-pacific-ave-wildwood-nj-living-dining.jpg', 'Open living and dining room with coastal styling at 4000 Pacific Ave, Wildwood NJ'),
+('4000-pacific-ave-wildwood-nj-entry.jpg', 'Entry console with surf artwork and brass lamps at 4000 Pacific Ave, Wildwood NJ'),
+('4000-pacific-ave-wildwood-nj-kitchen.jpg', 'Gas range and glass subway tile backsplash in the kitchen at 4000 Pacific Ave, Wildwood NJ'),
+('4000-pacific-ave-wildwood-nj-bedroom.jpg', 'Bedroom with woven headboard and wall-mounted TV at 4000 Pacific Ave, Wildwood NJ'),
+('4000-pacific-ave-wildwood-nj-pier-dusk.jpg', 'The Morey\u2019s Pier Ferris wheel lit at dusk over the Wildwood NJ beach')],
+         blurb='A Wildwood beach condo covered top to bottom: HDR photos, drone aerials, and a full cinematic listing video.',
+         intro='This condo on Pacific Ave sits a few blocks from the Wildwood beach and boardwalk. We photographed the open living and dining room, the kitchen, the entry hall, the bedrooms and the baths, then took the drone up: aerials down Pacific Ave to the beach, and Morey\u2019s Pier at dusk for the finish. The whole shoot was cut into a 67-second cinematic listing video \u2014 watch it at the top of this post.',
+         highlights=['Cinematic listing video, embedded above', 'HDR photos of every room', 'Drone aerials over Pacific Ave and the beach', 'Kitchen, living and dining room, bedrooms and baths', 'Morey\u2019s Pier at dusk'],
+         services_note='HDR listing photography with professional editing and color correction, delivered ready for the MLS, Zillow and social media. Drone aerial photography showed Pacific Ave, the beach and the boardwalk, and the shoot was cut into a cinematic walkthrough video set to music \u2014 the full House + Video + Drone Package.',
+         tags=['Cinematic video', 'HDR interiors', 'Drone aerials'],
+         video='4000-pacific-ave-wildwood-nj-video'),
     dict(slug='112-central-ave-cape-may-court-house-nj',
          address='112 Central Ave',
          town='Cape May Court House',
@@ -1297,6 +1316,22 @@ def post_page(s):
 {links}
         </ul>
 """
+    video_html = ""
+    if s.get("video"):
+        video_html = f"""
+        <div class="blog-video">
+          <video controls preload="metadata" playsinline poster="../video/{s['video']}-poster.jpg" src="../video/{s['video']}.mp4" aria-label="Cinematic listing video of {html.escape(s['address'])}, {html.escape(s['town'])} NJ"></video>
+        </div>
+        <div class="video-products">
+          <h2>Listing video packages</h2>
+          <ul>
+            <li><strong>House + Video + Drone Package &mdash; $610.</strong> HDR listing photos, drone aerial photography, and a cinematic walkthrough video like this one.</li>
+            <li><strong>Cinematic Video add-on &mdash; $265.</strong> A walkthrough video added to any photo package.</li>
+            <li><strong>Drone Video add-on &mdash; $145.</strong> Aerial video of the property and the neighborhood around it.</li>
+          </ul>
+          <p><a class="btn btn-pink" href="https://listingpixl.hd.pics/order">Book a video shoot</a> <a class="btn btn-outline" href="../services/property-video.html">Cinematic Property Video service</a></p>
+        </div>
+"""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1331,7 +1366,7 @@ def post_page(s):
         <p class="blog-crumb"><a href="index.html">&larr; All shoots</a></p>
         <h1>Real Estate Photography in {html.escape(s['town'])}, NJ: {html.escape(s['address'])}</h1>
         <p class="blog-meta">{meta}</p>
-
+{video_html}
         <h2>About this {html.escape(s['town'])} listing shoot</h2>
         <p>Listing Pixl provided professional real estate photography for this {html.escape(s['town'])}, New Jersey property at {html.escape(s['address'])} {html.escape(s['zip'])}. {html.escape(s['blurb'])}{booked}</p>{intro}
 
