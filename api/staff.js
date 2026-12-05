@@ -17,6 +17,7 @@ const SECTIONS = [
   {
     title: 'Run the business',
     links: [
+      ['Manager Portal — Clara, jobs & reviews', 'https://bot.listingpixl.com/manager', 'Clara\'s calls and transcripts, the jobs board, leads, contacts and the review bot (its own password, set on first visit)'],
       ['Website inquiry inbox', '/staff/inquiries', 'Private saved copies, delivery status and recovery for website questions'],
       ['HD Photo Hub admin', 'https://listingpixl.hd.pics/ux/studio/Dashboard', 'Orders, uploads, deliveries and client galleries'],
       ['Client site (HD Photo Hub)', 'https://listingpixl.hd.pics/Dashboard/', 'What agents see when they log in'],
